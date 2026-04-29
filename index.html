@@ -200,6 +200,9 @@ button {
   font-size: 1.5rem;
   cursor: pointer;
 }
+  #startScreen {
+  transition: opacity 0.5s ease;
+}
 
 </style>
 </head>
@@ -269,7 +272,19 @@ button {
 
 <script>
 
+function startExperience() {
+  music = new Audio("music.mp3");
+  music.loop = true;
+  music.play();
 
+  const screen = document.getElementById("startScreen");
+  screen.style.opacity = "0";
+
+  setTimeout(() => {
+    screen.style.display = "none";
+  }, 500);
+}
+  
   window.onclick = function(e) {
   const modal = document.getElementById("letterModal");
   if (e.target === modal) {
@@ -281,13 +296,7 @@ button {
 setInterval(showSlide, 4000); // slower = better feeling
 let music;
 
-function startExperience() {
-  music = new Audio("music.mp3");
-  music.loop = true;
-  music.play();
 
-  document.getElementById("startScreen").style.display = "none";
-}
 
 
   function openLetter() {
@@ -306,7 +315,7 @@ function showSlide() {
   slides[i].classList.add("active");
   i = (i + 1) % slides.length;
 }
-setInterval(showSlide, 3000);
+
 
 /* TYPEWRITER */
 const text = "You are my happiness, my love, my everything ❤️";
