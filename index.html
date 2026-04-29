@@ -187,18 +187,30 @@ button {
   width: 100%;
   cursor: pointer;
 }
+  #startScreen {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: #000;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
 
 </style>
 </head>
 
 <body>
 
- 
 
-<!-- MUSIC -->
-<audio autoplay loop>
-  <source src="music.mp3" type="audio/mp3">
-</audio>
+<div id="startScreen" onclick="startExperience()">
+  <h2>Tap to Start ❤️</h2>
+</div>
+
 <div id="letterModal" class="modal">
   <div class="modal-content">
     
@@ -267,8 +279,15 @@ button {
 
 
 setInterval(showSlide, 4000); // slower = better feeling
-  const music = new Audio("music.mp3");
-music.loop = true;
+let music;
+
+function startExperience() {
+  music = new Audio("music.mp3");
+  music.loop = true;
+  music.play();
+
+  document.getElementById("startScreen").style.display = "none";
+}
 
 
   function openLetter() {
